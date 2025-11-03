@@ -23,7 +23,7 @@ function Login(props) {
     }
 
     return (
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', width: '300px' }}>
+        <form onSubmit={handleSubmit} class="centered_element" style={{ display: 'flex', flexDirection: 'column', width: '800px' }}>
             <h1>Parent Committee Information System Login</h1>
             <div style={{ marginBottom: '10px' }}>
                 Welcome to the brand-new parent committee management app. Make your school affairs easier!

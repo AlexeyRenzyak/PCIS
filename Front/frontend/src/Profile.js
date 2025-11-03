@@ -32,7 +32,7 @@ function Profile(props) {
     }
 
     return (
-        <div style={{ width: '300px' }}>
+        <div class="left_element" style={{ width: '300px' }}>
             <h2>Your Profile</h2>
             <p><strong>Name:</strong> {profile.username}</p>
             <p><strong>Phone:</strong> {profile.phone_number}</p>

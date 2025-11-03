@@ -1,0 +1,44 @@
+.centered_element {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid green;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 10px black;
+}
+
+.centered_element div{
+    margin-top: 20px;
+}
+
+.centered_element input{
+    margin-top: 5px;
+}
+
+.centered_element button{
+    margin-top: 10px;
+}
+
+.left_element {
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid green;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 10px black;
+}
+
+.left_element div{
+    margin-top: 20px;
+}
+
+.left_element input{
+    margin-top: 5px;
+}
+
+.left_element button{
+    margin-top: 10px;
+}

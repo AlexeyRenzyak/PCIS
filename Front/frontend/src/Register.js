@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, {useRef, useState} from 'react';
 import axios from 'axios';
 
 function Register(props) {
+    const passwordConfirmRef = useRef(null);
     const [formData, setFormData] = useState({
         parent_name: '',
         password: '',
@@ -18,6 +19,30 @@ function Register(props) {
 
     function handleSubmit(event) {
         event.preventDefault();
+        if (formData.parent_name.length === 0) {
+            alert("Please enter your name");
+            return;
+        }
+        if (formData.phone_number.length === 0) {
+            alert("Please enter your phone number");
+            return;
+        }
+        if (formData.about_me.length === 0) {
+            alert("Please enter brief information about you");
+            return;
+        }
+        if (formData.class_field.length === 0) {
+            alert("Please enter your child's class");
+            return;
+        }
+        if (formData.password.length < 8) {
+            alert("Password must be at least 8 characters long");
+            return;
+        }
+        if (formData.password !== passwordConfirmRef.current.value) {
+            alert("Password and password confirmation are different!");
+            return;
+        }
         axios.post('http://127.0.0.1:8000/register/', formData, {
             headers: { 'Content-Type': 'application/json' },
         })
@@ -31,10 +56,11 @@ function Register(props) {
     }
 
     return (
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', width: '300px' }}>
-            <h2>Parent Committee Information System Registration</h2>
+        <form class="centered_element" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', width: '800px' }}>
+            <h1>Parent Committee Information System Registration</h1>
             <input name="parent_name" placeholder="Name" onChange={handleChange} />
             <input name="password" type="password" placeholder="Password" onChange={handleChange} />
+            <input name="passwordconfirm" ref={passwordConfirmRef} type="password" placeholder="Confirm Password" />
             <input name="phone_number" placeholder="Phone Number" onChange={handleChange} />
             <input name="about_me" placeholder="Something About You" onChange={handleChange} />
             <input name="class_field" placeholder="Class" onChange={handleChange} />
