@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from .views import RegisterView, ProfileView
+from .views import EventFundrisingView, FundrisingParticipateView, EventVotingView, EventVoteSubmitView, RegisterView, ProfileView, ScheduleWeekView, EventView, EventParticipantsView, EventCreateView, EventUpdateView, ParentSearchView, EventParticipantAddOrUpdateRoleView, EventParticipantRemoveRoleView, EventDeleteView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,4 +25,20 @@ urlpatterns = [
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('profileinfo/', ProfileView.as_view(), name='profile'),
+    path('schedule/week/', ScheduleWeekView.as_view()),
+    path('event/<int:event_id>/', EventView.as_view()),
+    path('event/<int:event_id>/participants/', EventParticipantsView.as_view()),
+    path('event/', EventCreateView.as_view()),
+    path('event/<int:event_id>/edit/', EventUpdateView.as_view()),
+    path('parents/search/', ParentSearchView.as_view()),
+    path('event/<int:event_id>/participants/set-role/', EventParticipantAddOrUpdateRoleView.as_view()),
+    path('event/<int:event_id>/participants/remove-role/', EventParticipantRemoveRoleView.as_view()),
+    path('event/<int:event_id>/delete/', EventDeleteView.as_view()),
+    path('event/<int:event_id>/voting/', EventVotingView.as_view()),
+    path('event/<int:event_id>/voting/vote/', EventVoteSubmitView.as_view()),
+    path('event/<int:event_id>/fundrising/', EventFundrisingView.as_view()),
+    path('event/<int:event_id>/fundrising/participate/', FundrisingParticipateView.as_view()),
+
+
+
 ]

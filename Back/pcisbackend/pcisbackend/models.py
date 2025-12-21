@@ -47,10 +47,11 @@ class Fundrising(models.Model):
 
 class Parent(models.Model):
     name = models.CharField(max_length=50, blank=True, null=True)
-    password = models.CharField(max_length=50, blank=True, null=True)
+    password = models.CharField(max_length=1000, blank=True, null=True)
     phone_number = models.CharField(max_length=50, blank=True, null=True)
     about_me = models.CharField(max_length=500, blank=True, null=True)
     class_field = models.CharField(db_column='class', max_length=10, blank=True, null=True)  # Field renamed because it was a Python reserved word.
+    is_observer = models.BooleanField()
 
     class Meta:
         db_table = 'parent'
