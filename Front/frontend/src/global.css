@@ -9,6 +9,30 @@
     box-shadow: 0 0 10px black;
 }
 
+.centered_element button{
+    width: 150px;
+    text-align: center;
+    color: white;
+    border-radius: 10px;
+    background-color: green;
+    height: 60px;
+}
+
+.left_element button{
+    width: 150px;
+    text-align: center;
+    color: white;
+    border-radius: 10px;
+    background-color: green;
+    height: 60px;
+}
+
+.killbutton{
+    width: 20px;
+    height: 20px;
+    color: red;
+}
+
 .centered_element div{
     margin-top: 20px;
 }
